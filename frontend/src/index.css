@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Tokens: pizarra azulada + un color de señal por agente */
+@theme {
+  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --color-slate-ink: #161b26;
+  --color-panel: #1e2433;
+  --color-panel-2: #252c3d;
+  --color-line: #2c3447;
+  --color-line-2: #3a4359;
+  --color-fg: #e6e9f0;
+  --color-muted: #8a93a6;
+  --color-faint: #5d667a;
+
+  --color-a-developer: #5aa9e6;
+  --color-a-architect: #b48ef0;
+  --color-a-reviewer: #e8b35a;
+  --color-a-tester: #5cc9a7;
+  --color-a-tutor: #f08a8a;
+  --color-a-security: #e06c9f;
+  --color-a-manager: #c9ced8;
+  --color-a-app: #7f8aa3;
+
+  --color-m-haiku: #6fd3c5;
+  --color-m-sonnet: #8fa2ff;
+  --color-m-opus: #f2c46d;
+
+  --color-ok: #5cc9a7;
+  --color-warn: #e8b35a;
+  --color-bad: #ef6f6f;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-slate-ink);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-a-developer) 40%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-a-developer);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Piloto de un agente que trabaja: el único movimiento automático de la interfaz */
+@keyframes lamp {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--lamp) 70%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in oklab, var(--lamp) 0%, transparent); }
+}
+.lamp-on { animation: lamp 1.6s ease-in-out infinite; }
+
+/* Corriente que recorre el tramo activo de la ruta */
+@keyframes current {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+.current { stroke-dasharray: 6 6; animation: current 0.8s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp-on, .current { animation: none; }
+}
+
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--color-line-2) transparent; }

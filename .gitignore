@@ -1,0 +1,21 @@
+# Resultados de pruebas y registros (pueden contener datos de tu cuenta)
+resultado*
+prueba_*.json
+prueba_claude.txt
+*.log
+statusline.json
+# Configuracion local de Claude Code
+.claude/settings.local.json
+# Python / Node
+__pycache__/
+.venv/
+node_modules/
+# Datos de la app
+data/
+*.sqlite
+*.db
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo

@@ -1,0 +1,86 @@
+{
+  "default_profile": "ahorro",
+  "models": [
+    "haiku",
+    "sonnet",
+    "opus"
+  ],
+  "profiles": {
+    "ahorro": {
+      "label": "Ahorro máximo",
+      "levels": {
+        "1": [
+          "haiku",
+          "low"
+        ],
+        "2": [
+          "haiku",
+          "medium"
+        ],
+        "3": [
+          "sonnet",
+          "high"
+        ]
+      },
+      "escalate_to": "sonnet",
+      "reviewer_always": false
+    },
+    "automatico": {
+      "label": "Automático",
+      "levels": {
+        "1": [
+          "haiku",
+          "low"
+        ],
+        "2": [
+          "sonnet",
+          "medium"
+        ],
+        "3": [
+          "opus",
+          "medium"
+        ]
+      },
+      "escalate_to": "sonnet",
+      "reviewer_always": false
+    },
+    "calidad": {
+      "label": "Calidad",
+      "levels": {
+        "1": [
+          "sonnet",
+          "low"
+        ],
+        "2": [
+          "sonnet",
+          "medium"
+        ],
+        "3": [
+          "opus",
+          "high"
+        ]
+      },
+      "escalate_to": "opus",
+      "reviewer_always": true
+    }
+  },
+  "agent_min": {
+    "security-auditor": "sonnet"
+  },
+  "agent_max": {
+    "code-reviewer": "sonnet",
+    "tester": "sonnet",
+    "tutor": "sonnet",
+    "architect": "sonnet"
+  },
+  "multi_file_min": {
+    "developer": "sonnet"
+  },
+  "max_fix_attempts_per_model": 1,
+  "max_escalations": 1,
+  "brakes": {
+    "haiku_only": 50,
+    "confirm": 75,
+    "stop": 90
+  }
+}
