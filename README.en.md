@@ -52,7 +52,7 @@ The screenshots use demo mode (`?demo`), with sample data based on the project's
 
 **You need** Windows 10 or 11 and a Claude Pro subscription (or higher). The first step installs everything else.
 
-1. **Get the code**: `git clone https://github.com/IzanJimenezz/claude-multiagent-manager.git` or download the ZIP.
+1. **Get the code**: `git clone https://github.com/IzanJimenezz/multiagent-jimenez.git` or download the ZIP.
 2. **Install the tools**: run `scripts\instalar_windows.bat`. It uses winget to install whatever is missing (Git, Python 3.12, Node.js LTS, PHP 8.3), installs Claude Code with the official installer and opens it so you can sign in. Skip it if you already have everything. Read it before running it: it installs software.
 3. **Start the app**: run `scripts\iniciar.bat`. The first time it asks before creating `backend\.venv` (FastAPI, Uvicorn, websockets) and before building the interface (React, Vite, Tailwind in `frontend\node_modules`). Your browser then opens `http://127.0.0.1:8000` with a single-use link.
 4. **Add a project** under *Proyectos*: a folder inside your Desktop, such as `practica-login`. The app copies the agents (`.claude/`), `CLAUDE.md` and `cmm.json` into it and initialises git.
